@@ -2,7 +2,7 @@
 
 # CarsXE Extension for Gemini CLI
 
-Access the full suite of [CarsXE](https://carsxe.com) vehicle data APIs directly from Gemini CLI. Decode VINs, look up license plates, get market values, vehicle history, recalls (VIN, YMM, or batch), YMM options, ownership, lien and theft records, OBD codes, and more.
+Access the full suite of [CarsXE](https://carsxe.com) vehicle data APIs directly from Gemini CLI. Decode VINs, look up license plates, get market values, vehicle history, recalls (VIN, YMM, or batch), YMM options, lien and theft records, OBD codes, and more.
 
 ## Features
 
@@ -23,7 +23,6 @@ Access the full suite of [CarsXE](https://carsxe.com) vehicle data APIs directly
 | `/carsxe:plateocr <IMAGE_URL>`             | Extract a plate number from a photo ([Vehicle Plate Decoder](https://carsxe.com/vehicle-plate-decoder)) |
 | `/carsxe:ymm <YEAR> <MAKE> <MODEL> [TRIM]` | Look up by Year/Make/Model                    |
 | `/carsxe:ymm-options [YEAR] [MAKE] [MODEL]` | List year/make/model/trim/variant options |
-| `/carsxe:ownership <TYPE> ...`             | Owner & resident lookup (Enterprise)      |
 | `/carsxe:obd <CODE>`                       | Decode an OBD-II trouble code                 |
 
 All commands also have corresponding **skills** that Gemini auto-invokes when it detects relevant context in your conversation.
@@ -174,15 +173,6 @@ Optional params: state (e.g. `CA`), mileage, condition (`excellent` | `clean` | 
 /carsxe:ymm-options dimension=variants year=2025 make=Lexus
 ```
 
-### Look up registered owners (Enterprise)
-
-```
-/carsxe:ownership vin 1FT8X3BT0BEA61538
-/carsxe:ownership person John Sample "123 Example St" 90210
-/carsxe:ownership address "123 Example St" 90210
-/carsxe:ownership zip 90210 gender=F min_age=45
-```
-
 ### OBD code decode
 
 ```
@@ -198,7 +188,6 @@ Gemini will automatically use the CarsXE tools when it detects relevant queries.
 - _"Any recalls on a 2023 Toyota Camry?"_ — triggers the `recalls-ymm` skill
 - _"Check recalls for this list of VINs"_ — triggers the `recalls-batch` skill
 - _"What Toyota models were sold in 2023?"_ — triggers the `ymm-options` skill
-- _"Who is the registered owner of this VIN?"_ — triggers the `ownership` skill
 - _"My check engine light is on with code P0300"_ — triggers the `obd-decoder` skill
 - _"How much is a 2012 BMW X5 worth? VIN WBAFR7C57CC811956"_ — triggers the `market-value` skill
 

@@ -1,6 +1,6 @@
 # CarsXE Vehicle Data APIs
 
-You have access to the full suite of CarsXE vehicle data APIs through MCP tools. Use these tools whenever a user asks about vehicles, VINs, license plates, vehicle values, history, recalls (VIN, year/make/model, or batch), YMM options, ownership, liens, OBD codes, or anything related to vehicle data.
+You have access to the full suite of CarsXE vehicle data APIs through MCP tools. Use these tools whenever a user asks about vehicles, VINs, license plates, vehicle values, history, recalls (VIN, year/make/model, or batch), YMM options, liens, OBD codes, or anything related to vehicle data.
 
 ## Available Tools
 
@@ -24,10 +24,6 @@ You have access to the full suite of CarsXE vehicle data APIs through MCP tools.
 | `carsxe_plateocr` | Extract a license plate number from an image URL |
 | `carsxe_ymm`      | Look up vehicle data by year, make, and model    |
 | `carsxe_ymm_options` | List cascading year/make/model/trim/variant options |
-| `carsxe_ownership_vin` | Enterprise: registered owner(s) by VIN |
-| `carsxe_ownership_person` | Enterprise: person lookup by name + address + ZIP |
-| `carsxe_ownership_address` | Enterprise: residents at a street address + ZIP |
-| `carsxe_ownership_zip` | Enterprise: people in a ZIP with optional filters |
 | `carsxe_obd`      | Decode an OBD-II diagnostic trouble code         |
 
 ## Guidelines
@@ -36,7 +32,6 @@ You have access to the full suite of CarsXE vehicle data APIs through MCP tools.
 - If the `CARSXE_API_KEY` is not set, instruct the user to configure it by running: `gemini extensions config carsxe`
 - For VIN-based lookups, validate that the VIN is 17 alphanumeric characters (excluding I, O, Q).
 - For recalls: use `carsxe_recalls` for one VIN, `carsxe_recalls_ymm` for year/make/model with no VIN, and the `carsxe_recalls_batch_*` tools for fleets or CSV lists.
-- Ownership tools are Enterprise-only. Do not call a phone ownership endpoint. Street address must not include city or state. A 404 / `no_data` response means no match and is not billed.
 - Highlight any red flags in history or lien/theft reports prominently.
 - When decoding OBD codes, include severity context (immediate attention vs. can wait).
 - For image-based tools (OCR, plate recognition), offer to follow up with a decode after extraction.
